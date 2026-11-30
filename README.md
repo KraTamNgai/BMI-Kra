@@ -2,10 +2,12 @@
 
 โปรเจกต์นี้รองรับการทำงานได้ทั้ง **2 รูปแบบ** โดยใช้โค้ดคำนวณชุดเดียวกันใน [`src/bmi_core.hpp`](src/bmi_core.hpp):
 
-1. **เปิดบน GitHub Pages ฟรี 24 ชม. (C++ WebAssembly + HTML)**
-   - GitHub Actions (`.github/workflows/deploy-pages.yml`) จะคอมไพล์ [`src/bmi_wasm.cpp`](src/bmi_wasm.cpp) ด้วย Emscripten เป็นไฟล์ WebAssembly (`bmi_core.wasm`) แล้วเปิดใช้งานร่วมกับ HTML/CSS/JS ใน `public/`
+1. **เปิดบน GitHub Pages ฟรี 24 ชม. (C++ WebAssembly + Single-File HTML)**
+   - GitHub Actions (`.github/workflows/deploy-pages.yml`) จะคอมไพล์ [`src/bmi_wasm.cpp`](src/bmi_wasm.cpp) ด้วย Emscripten เป็นไฟล์ WebAssembly (`bmi_core.wasm`) แล้วเปิดใช้งานร่วมกับไฟล์เดียว [`public/index.html`](public/index.html) (รวม HTML, CSS และ JavaScript ไว้ในไฟล์เดียว)
 2. **รัน C++ HTTP Web Server โดยตรง (Windows / Linux / GitHub Codespaces / Docker)**
    - [`src/main.cpp`](src/main.cpp) เป็นเว็บเซิร์ฟเวอร์ C++17 (WinSock2 บน Windows / POSIX Socket บน Linux)
+3. **เปิดใช้งานไฟล์เดียวแบบออฟไลน์**
+   - เปิด [`public/index.html`](public/index.html) ด้วยเบราว์เซอร์ได้ทันทีโดยไม่ต้องรันเซิร์ฟเวอร์ (มีระบบคำนวณสำรองด้วย JavaScript ในตัว)
 
 ---
 
