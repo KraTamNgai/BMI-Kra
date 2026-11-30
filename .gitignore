@@ -1,0 +1,6 @@
+bmi_server
+bmi_server.exe
+build/
+public/bmi_core.js
+public/bmi_core.wasm
+public/.nojekyll

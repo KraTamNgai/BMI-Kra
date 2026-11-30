@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คำนวณดัชนีมวลกาย (BMI) | C++ Web Server</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <main class="container">
+    <header class="hero">
+      <div id="engine-badge" class="badge">
+        <span class="dot"></span>
+        <span id="engine-label">ขับเคลื่อนด้วยภาษา C++17</span>
+      </div>
+      <h1>คำนวณดัชนีมวลกาย <span>(BMI)</span></h1>
+      <p>ประเมินความสมดุลของน้ำหนักและส่วนสูง พร้อมคำแนะนำสุขภาพและช่วงน้ำหนักที่เหมาะสม</p>
+    </header>
+
+    <section class="grid">
+      <!-- Input Card -->
+      <div class="card input-card">
+        <div class="card-header">
+          <h2>กรอกข้อมูลของคุณ</h2>
+          <div class="standard-toggle" role="group" aria-label="เลือกมาตรฐานเกณฑ์">
+            <button type="button" class="std-btn active" data-std="asia">เกณฑ์เอเชีย / ไทย</button>
+            <button type="button" class="std-btn" data-std="who">เกณฑ์สากล (WHO)</button>
+          </div>
+        </div>
+
+        <form id="bmi-form" novalidate>
+          <div class="field">
+            <div class="field-top">
+              <label for="weight">น้ำหนัก (กิโลกรัม)</label>
+              <div class="number-wrap">
+                <input id="weight" type="number" min="10" max="500" step="0.1" value="65" required />
+                <span>กก.</span>
+              </div>
+            </div>
+            <input id="weight-range" type="range" min="25" max="180" step="0.5" value="65" />
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <label for="height">ส่วนสูง (เซนติเมตร)</label>
+              <div class="number-wrap">
+                <input id="height" type="number" min="50" max="270" step="0.5" value="170" required />
+                <span>ซม.</span>
+              </div>
+            </div>
+            <input id="height-range" type="range" min="100" max="220" step="0.5" value="170" />
+          </div>
+
+          <div id="error-box" class="error-box hidden"></div>
+
+          <button type="submit" id="submit-btn" class="primary-btn">
+            คำนวณดัชนีมวลกาย
+          </button>
+        </form>
+
+        <div class="history-section">
+          <div class="history-head">
+            <h3>ประวัติการคำนวณล่าสุด</h3>
+            <button type="button" id="clear-history" class="text-btn">ล้างประวัติ</button>
+          </div>
+          <ul id="history-list" class="history-list">
+            <li class="history-empty">ยังไม่มีประวัติการคำนวณ</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Result Card -->
+      <div class="card result-card">
+        <div class="bmi-display">
+          <span class="label">ค่า BMI ของคุณ</span>
+          <div id="bmi-value" class="bmi-number">--</div>
+          <div id="bmi-badge" class="bmi-badge">รอคำนวณ</div>
+          <p id="bmi-risk" class="bmi-risk">กรอกน้ำหนักและส่วนสูงเพื่อเริ่มประเมินผล</p>
+        </div>
+
+        <!-- Visual Gauge -->
+        <div class="gauge-wrap">
+          <div class="gauge-bar">
+            <div class="seg seg-under" title="ผอม"></div>
+            <div class="seg seg-normal" title="ปกติ"></div>
+            <div class="seg seg-over" title="ท้วม"></div>
+            <div class="seg seg-obese1" title="อ้วน 1"></div>
+            <div class="seg seg-obese2" title="อ้วน 2"></div>
+            <div id="gauge-pointer" class="gauge-pointer" style="left: 0%;"></div>
+          </div>
+          <div id="gauge-labels" class="gauge-labels">
+            <span>&lt;18.5</span>
+            <span>18.5</span>
+            <span>23.0</span>
+            <span>25.0</span>
+            <span>30.0+</span>
+          </div>
+        </div>
+
+        <div class="metrics">
+          <div class="metric-box">
+            <span class="metric-title">น้ำหนักมาตรฐานสำหรับส่วนสูงนี้</span>
+            <strong id="ideal-range">-- กก.</strong>
+          </div>
+          <div class="metric-box">
+            <span class="metric-title">ส่วนต่างจากเกณฑ์ปกติ</span>
+            <strong id="weight-diff">--</strong>
+          </div>
+        </div>
+
+        <div class="advice-box">
+          <h3>คำแนะนำสุขภาพ</h3>
+          <p id="advice-text">ระบบจะคำนวณจากฝั่งเซิร์ฟเวอร์ C++ และแสดงคำแนะนำที่เหมาะกับผลของคุณ</p>
+        </div>
+
+        <div class="table-wrap">
+          <h3 id="table-title">ตารางเกณฑ์ BMI (มาตรฐานเอเชีย / กรมอนามัย)</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>ระดับ BMI</th>
+                <th>การแปรผล</th>
+                <th>ความเสี่ยงต่อโรค</th>
+              </tr>
+            </thead>
+            <tbody id="reference-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>สูตรคำนวณ: BMI = น้ำหนัก (กก.) ÷ (ส่วนสูง (ม.))² • ผลลัพธ์นี้ใช้เพื่อประเมินเบื้องต้นเท่านั้น</p>
+    </footer>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "C++ BMI Web Server",
+  "image": "mcr.microsoft.com/devcontainers/cpp:ubuntu",
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": {
+      "label": "BMI Web Server",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postCreateCommand": "g++ -std=c++17 -O2 -Wall -Wextra src/main.cpp -o bmi_server -pthread"
+}
